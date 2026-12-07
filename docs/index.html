@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="terraforja-pages" content="true">
+<meta name="terraforja-online" content="">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121411">
+<meta name="description" content="Terraforja. Sandbox 3D de construção, física e lógica.">
+<title>Terraforja — Construa do seu jeito</title>
+<link rel="stylesheet" href="./site/style.css">
+<script type="module" src="./site/portal.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="./" aria-label="Terraforja, início"><span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 24 15.8 6 27 24H5Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m10.5 23.5 5.4-8.9 5.5 8.9M6 17.4l6.5-1.2 4.5 2.2 5.3-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>TERRAFORJA</strong></a>
+    <nav aria-label="Principal"><a href="#mundos">Mapas</a><a href="#multiplayer">Multiplayer</a><a href="#downloads">Downloads</a></nav>
+    <button class="outline account" id="account">Entrar</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="shell hero-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">SANDBOX DE CONSTRUÇÃO</p>
+        <h1>TERRAFORJA</h1>
+        <p class="lead">Uma oficina a céu aberto. Construa estruturas, escave o terreno e ligue máquinas em um mundo que você pode transformar.</p>
+        <div class="actions">
+          <a class="primary" href="./jogar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg> Jogar no navegador</a>
+          <a class="outline" href="#multiplayer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Jogar em sala</a>
+        </div>
+      </div>
+      <div class="hero-location"><span></span> Pedreira do Norte</div>
+    </div>
+  </section>
+  <section class="shell maps" id="mundos">
+    <div class="section-heading"><div><p class="eyebrow">MODO CRIATIVO</p><h2>Escolha seu mapa</h2></div><span class="muted">3 ambientes jogáveis</span></div>
+    <div class="map-grid">
+      <a class="map" href="./jogar/?map=quarry"><img src="./site/art/pedreira.webp" alt="" loading="lazy"><div><small>Montanha</small><h3>Pedreira do Norte</h3><p>Oficina de pedra entre pinheiros e paredões.</p></div><span class="arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
+      <a class="map" href="./jogar/?map=coast"><img src="./site/art/coast.webp" alt="" loading="lazy"><div><small>Litoral</small><h3>Estaleiro da Bruma</h3><p>Cais industrial, água e trilhas costeiras.</p></div><span class="arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
+      <a class="map" href="./jogar/?map=desert"><img src="./site/art/desert.webp" alt="" loading="lazy"><div><small>Deserto</small><h3>Cânion do Ferro</h3><p>Terreno seco, veios minerais e paredes de arenito.</p></div><span class="arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
+    </div>
+  </section>
+  <section class="shell split" id="multiplayer">
+    <div class="section-copy"><p class="eyebrow">MULTIPLAYER COOPERATIVO</p><h2>Construa em equipe</h2><p>Crie uma sala privada e compartilhe o código. Cada sala tem um mapa e um mundo compartilhado.</p></div>
+    <div class="card room-card">
+      <div class="room-session" id="room-session"></div>
+      <form id="create-room"><label for="room-map">Mapa da nova sala</label><div class="form-row"><select id="room-map"><option value="quarry">Pedreira do Norte</option><option value="coast">Estaleiro da Bruma</option><option value="desert">Cânion do Ferro</option></select><button class="primary">Criar sala</button></div></form>
+      <form id="join-room"><label for="room-code">Código da sala</label><div class="form-row"><input id="room-code" placeholder="Ex. F8K2M7" maxlength="6" spellcheck="false" autocomplete="off" required pattern="[A-Za-z0-9]{6}"><button class="outline">Entrar na sala</button></div></form>
+      <p class="feedback" id="room-error" role="status" hidden></p>
+    </div>
+  </section>
+  <section class="shell downloads" id="downloads">
+    <div class="section-heading"><div><p class="eyebrow">INSTALAÇÃO</p><h2>Baixe o Terraforja</h2></div><span class="muted">Modo solo offline</span></div>
+    <div class="download-grid">
+      <a class="download" href="./downloads/Terraforja-Setup.exe"><span class="download-icon">⊞</span><span><strong>Windows</strong><small>Instalador .exe · 64 bits</small></span><span class="arrow-sm">↓</span></a>
+      <a class="download" href="./downloads/Terraforja.apk"><span class="download-icon">◇</span><span><strong>Android</strong><small>Pacote .apk</small></span><span class="arrow-sm">↓</span></a>
+      <a class="download" href="./downloads/Terraforja.html"><span class="download-icon">◎</span><span><strong>HTML offline</strong><small>Abra no seu navegador</small></span><span class="arrow-sm">↓</span></a>
+    </div>
+    <a class="server-download" href="./downloads/Terraforja-Servidor.zip">Pacote do servidor ↓</a>
+  </section>
+</main>
+<footer><div class="shell foot"><a href="./" class="footer-brand">TERRAFORJA</a><span>Sandbox de construção, física e lógica.</span><a href="#mundos">Voltar aos mapas ↑</a></div></footer>
+<dialog id="auth">
+  <div class="dialog-head"><h2 id="auth-title">Entrar no Terraforja</h2><button type="button" class="icon-close" id="close-auth" aria-label="Fechar">×</button></div>
+  <form id="auth-form">
+    <label for="username">Usuário</label><input id="username" required minlength="3" maxlength="22" pattern="[A-Za-z0-9_]{3,22}" autocomplete="username" placeholder="Seu nome de usuário">
+    <label for="password">Senha</label><input id="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password">
+    <p class="feedback" id="auth-error" role="status" hidden></p>
+    <button class="primary" id="auth-submit">Entrar</button>
+  </form>
+  <button type="button" class="link-button" id="auth-mode">Criar conta</button>
+</dialog>
+</body>
+</html>
