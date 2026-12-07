@@ -25,6 +25,7 @@ function authMode(next){
 }
 function showAuth(){
   $('auth-form').hidden=!!account;
+  $('portal-admin').hidden=account?.role!=='admin';
   if(account){
     $('auth-title').textContent=account.name;
     $('auth-mode').textContent='Sair da conta';
@@ -43,6 +44,7 @@ $('auth-form').onsubmit=async event=>{
   try{
     account=(await api('auth/'+mode,{name:$('username').value,password:$('password').value})).account;
     state();auth.close();
+    if(account.mustChangePassword){location.assign('/admin');return;}
     const action=afterAuth;afterAuth=null;
     await action?.();
   }catch(error){feedback('auth-error',error);}

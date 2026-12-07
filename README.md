@@ -16,3 +16,7 @@ O GitHub Pages hospeda arquivos estáticos. Para ativar contas e salas, hospede 
 ```
 
 O botão de multiplayer abrirá o servidor. As contas, as sessões e os mundos ficarão no servidor configurado. Não adicione senhas, tokens ou o banco de dados ao GitHub.
+
+## Terraforja 2.1
+
+O aplicativo Windows ganhou janela própria com WebView2. O APK inclui joystick, controles por toque e inventário móvel. Para acessar contas, partidas na nuvem e administração, use o endereço HTTPS do seu servidor Terraforja no menu Conta. O pacote para hospedar o servidor está em Downloads.

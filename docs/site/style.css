@@ -82,3 +82,12 @@ dialog::backdrop{background:#081008b5;backdrop-filter:blur(5px)}
 .room-card > a{margin-top:10px}
 
 .server-download + .server-download{margin-left:15px}
+
+.mobile-download{display:none}
+#portal-admin{margin-top:12px;margin-right:8px}
+@media(max-width:640px){
+  .top-inner{gap:7px}
+  .top-inner .brand{margin-right:auto}
+  .top-inner .mobile-download{display:inline-flex;min-height:38px;padding-inline:10px}
+  .top-inner .account{min-height:38px;padding-inline:10px}
+}
